@@ -1,0 +1,30 @@
+# ============================================================================
+#  Nginx 模块构建配置脚本（config）
+# ----------------------------------------------------------------------------
+#  每个第三方模块目录下都必须有一个名为 config 的文件（没有扩展名）。
+#  它是一个 POSIX shell 脚本，由 nginx 的 ./configure 通过 source 方式加载，
+#  用来告诉构建系统：模块叫什么、源码在哪、属于哪种类型。
+#
+#  常用变量（详见开发指南 Modules -> Adding new modules）：
+#    ngx_module_type  模块类型：CORE / HTTP / HTTP_FILTER / HTTP_AUX_FILTER /
+#                     MAIL / STREAM / MISC
+#    ngx_module_name  模块名，必须与 C 源码中的 ngx_module_t 变量名一致
+#    ngx_module_srcs  源文件列表（空格分隔），$ngx_addon_dir 表示本模块目录
+#    ngx_module_incs  额外的头文件搜索路径
+#    ngx_module_deps  依赖文件（通常是头文件）
+#    ngx_module_libs  需要链接的库
+#    ngx_module_order 模块加载顺序（filter 模块常用）
+# ============================================================================
+
+# 普通 HTTP 模块（非 filter）
+ngx_module_type=HTTP
+
+# 模块名，必须与 ngx_http_hello_world_module.c 中的
+# ngx_module_t ngx_http_hello_world_module 保持一致
+ngx_module_name=ngx_http_hello_world_module
+
+# 本模块的源文件
+ngx_module_srcs="$ngx_addon_dir/ngx_http_hello_world_module.c"
+
+# 交给 nginx 构建系统统一处理（自动区分静态编译 / 动态编译）
+. auto/module

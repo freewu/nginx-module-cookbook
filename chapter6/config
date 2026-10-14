@@ -1,0 +1,16 @@
+# ============================================================================
+#  第 6 步模块的构建配置
+#
+#  这是一个同时注册头过滤器和体过滤器的模块。
+#  过滤模块推荐使用 HTTP_AUX_FILTER 类型，让 nginx 安排一个独立的槽位：
+#
+#      ngx_module_type=HTTP_AUX_FILTER
+#
+#  本示例沿用 HTTP 类型以便与前面的例子保持一致，行为没有区别。
+# ============================================================================
+
+ngx_module_type=HTTP
+ngx_module_name=ngx_http_hello_body_filter_module
+ngx_module_srcs="$ngx_addon_dir/ngx_http_hello_body_filter_module.c"
+
+. auto/module

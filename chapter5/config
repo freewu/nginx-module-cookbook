@@ -1,0 +1,15 @@
+# ============================================================================
+#  第 5 步模块的构建配置
+#
+#  这是一个「过滤器」模块，需要注意两点：
+#    1. ngx_module_type 可以是 HTTP_FILTER 或 HTTP_AUX_FILTER；
+#       第三方过滤模块推荐使用 HTTP_AUX_FILTER，nginx 会把它放到一个专门的槽位，
+#       从而与内置模块的注册顺序解耦。这里为了演示简单用 HTTP。
+#    2. ngx_module_order 可用来精确控制过滤器相对顺序（越晚初始化越先执行）。
+# ============================================================================
+
+ngx_module_type=HTTP
+ngx_module_name=ngx_http_hello_header_filter_module
+ngx_module_srcs="$ngx_addon_dir/ngx_http_hello_header_filter_module.c"
+
+. auto/module
