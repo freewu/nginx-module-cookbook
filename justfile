@@ -178,25 +178,40 @@ smoke:
     set -uo pipefail
     base="http://127.0.0.1:{{ port }}"
     fail=0
-    check() { # $1=描述 $2=期望子串 $3...=curl 参数
+    # 校验响应体包含指定子串：$1=描述 $2=期望子串 $3...=curl 参数
+    check() {
         local desc="$1" expect="$2"; shift 2
         local out
         out="$(curl -sS --max-time 5 "$@" 2>&1)" || true
         if [[ "$out" == *"$expect"* ]]; then
-            printf '  ok   %-28s %s\n' "$desc" "${out%%$'\n'*}"
+            printf '  ok   %-26s %s\n' "$desc" "${out%%$'\n'*}"
         else
-            printf '  FAIL %-28s 期望包含「%s」，实际：%s\n' "$desc" "$expect" "${out%%$'\n'*}" >&2
+            printf '  FAIL %-26s 期望包含「%s」，实际：%s\n' "$desc" "$expect" "${out%%$'\n'*}" >&2
+            fail=1
+        fi
+    }
+    # 校验 HTTP 状态码：$1=描述 $2=期望状态码 $3...=curl 参数
+    check_code() {
+        local desc="$1" want="$2"; shift 2
+        local code
+        code="$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "$@" 2>/dev/null)" || true
+        if [[ "$code" == "$want" ]]; then
+            printf '  ok   %-26s %s\n' "$desc" "$code"
+        else
+            printf '  FAIL %-26s 期望状态码 %s，实际 %s\n' "$desc" "$want" "$code" >&2
             fail=1
         fi
     }
     echo "==> 冒烟测试 $base"
-    check "/hello"   "Hello, World!"            "$base/hello"
-    check "/conf"    "Hello, Nginx Module!"     "$base/conf"
-    check "/phase"   "blocked"                  -A Mozilla "$base/phase"
-    check "/var"     ""                         "$base/var"
-    check "/hdr"     "X-Hello"                  -I "$base/hdr"
-    check "/sub"     "hello Nginx"              "$base/sub"
-    check "/protected" ""                       "$base/protected?token=secret"
+    check      "ch1 /hello"           "Hello, World!"                        "$base/hello"
+    check      "ch2 /conf"            "Hello, Nginx Module! Hello, Nginx Module!" "$base/conf"
+    check      "ch3 /phase 非 curl"    "Hello, World!"                        -A Mozilla "$base/phase"
+    check_code "ch3 /phase curl"       403                                  "$base/phase"
+    check      "ch4 /var"             "hello_uri_upper=/VAR"                 "$base/var"
+    check      "ch5 /hdr"             "X-Hello: world"                       -I "$base/hdr"
+    check      "ch6 /sub"             "hello Nginx, i love Nginx"            "$base/sub"
+    check      "ch7 /protected 带 token" "Hello, World!"                      "$base/protected?token=secret"
+    check_code "ch7 /protected 无 token" 403                                 "$base/protected"
     exit $fail
 
 # 一键：启动 + 冒烟测试 + 停止
