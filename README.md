@@ -1,7 +1,8 @@
 # Nginx Module Cookbook
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Nginx](https://img.shields.io/badge/nginx-1.28-009639?logo=nginx&logoColor=white)](https://nginx.org/)
+[![CI](https://github.com/eastar/nginx-module-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/freewu/nginx-module-cookbook/actions/workflows/ci.yml)
+[![Nginx](https://img.shields.io/badge/nginx-1.28-0aa344?logo=nginx&logoColor=white)](https://nginx.org/)
 [![C](https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=white)](https://nginx.org/en/docs/dev/development_guide.html)
 [![Build](https://img.shields.io/badge/build-configure%20%2B%20make-success)](https://nginx.org/en/docs/dev/development_guide.html)
 ![Platform](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
@@ -69,6 +70,42 @@ gcc --version
 
 ## 快速开始
 
+项目内置 [`justfile`](justfile)，把「下载源码 → 编译 → 运行 → 生成文档 → 打包电子书」
+全流程收敛成一组任务，不必手敲长命令。
+
+安装 [just](https://github.com/casey/just)：
+
+```bash
+# Linux / macOS
+curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
+  | sudo bash -s -- --to /usr/local/bin
+# Windows
+winget install --id Casey.Just --exact
+```
+
+最常用的几条：
+
+```bash
+just              # 列出全部任务（按「环境 / 编译 / 运行 / 文档 / 电子书 / 校验」分组）
+just deps         # 安装编译依赖（Ubuntu / Debian，需 sudo）
+just fetch-nginx  # 下载并解压 nginx 源码到 ~/nginx-src/nginx-1.28.3
+just doctor       # 自检工具链与源码是否就绪
+just build        # 编译全部章节的动态模块 → ~/nginx-inst/modules/
+just demo         # 启动 + 冒烟测试全部示例端点 + 停止
+just serve        # 本地预览文档站点（http://127.0.0.1:8000/）
+just epub         # 生成电子书（需要 pandoc）
+just ci           # 提交前本地自检（justfile 语法 + 派生产物 + 工具链）
+```
+
+路径都可以用环境变量覆盖，例如：
+
+```bash
+NGINX_VERSION=1.28.3 PREFIX=$HOME/nginx-inst PORT=18080 just build
+just config       # 打印当前生效的路径与端口
+```
+
+> 不想装 just 也可以直接用下面的 `./build.sh`，两者等价。
+
 一键编译全部章节（默认安装到 `~/nginx-inst`）：
 
 ```bash
@@ -130,13 +167,15 @@ server {
 就是文档入口，任意静态服务器都可以直接打开为在线手册。
 
 ```bash
-# 方式一：只要 Python 就能跑
+# 方式一：只要 Python 就能跑（等价于 just serve）
 python3 -m http.server 8000
 # 打开 http://localhost:8000
 
-# 方式二：用 docsify CLI
+# 方式二：用 docsify CLI（等价于 just serve-docsify）
 npx docsify-cli serve .
 ```
+
+> 装了 just 的话，`just serve` / `just serve-docsify` 就是这两条命令的缩写。
 
 - `_sidebar.md`：侧边栏导航，由 `scripts/gen-docs.sh` 自动生成
   （按章节排序，标题取自各章 README）
@@ -145,7 +184,8 @@ npx docsify-cli serve .
   `ebook.md` 转成 `nginx-module-cookbook.epub`，可直接导入微信读书 /
   Calibre / Kindle；`pdf` 亦可（需 LaTeX）
 
-> 重新生成导航：`bash scripts/gen-docs.sh`（新增章节后执行一次即可）
+> 重新生成导航：`bash scripts/gen-docs.sh`（新增章节后执行一次即可），
+> 或直接 `just docs`；改过 `.c` 源码后跑一次 `just docs-all`（= 同步代码 + 重新生成）。
 
 ### 每章附完整代码
 
@@ -153,7 +193,7 @@ npx docsify-cli serve .
 **完整 C 源码（带中文注释）**，可直接在 GitHub / docsify / 电子书中阅读：
 
 ```bash
-bash scripts/sync-code-readme.sh   # 改过 .c 后重新同步一次，幂等
+bash scripts/sync-code-readme.sh   # 改过 .c 后重新同步一次，幂等（或 just sync-code）
 ```
 
 ### 部署到 GitHub Pages

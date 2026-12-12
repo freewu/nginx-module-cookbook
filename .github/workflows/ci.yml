@@ -1,0 +1,41 @@
+# 提交前的轻量自检：不编译、不依赖 nginx，只保证
+#   1. justfile 语法正确、格式是 canonical 风格；
+#   2. 派生产物（chapterN/README.md 的代码块、_sidebar.md、ebook.md）与源码一致。
+#
+# 本地等价命令：just ci
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just
+
+      - name: 校验 justfile 语法与格式
+        run: just check-just
+
+      - name: 校验派生产物与源码一致
+        run: just check-docs
+
+      - name: 派生产物过期时给出 diff
+        if: failure()
+        run: git --no-pager diff --stat -- chapter*/README.md _sidebar.md ebook.md
