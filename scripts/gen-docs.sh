@@ -45,7 +45,13 @@ first_h1() { # $1 = file; 输出第一个 H1 去掉前导 # 后的内容
 echo "生成 _sidebar.md（$((${#SORTED[@]} + 1)) 项）"
 
 # ---- ebook.md ----
+COVER="images/book_cover.png"
 {
+    # 封面页：用 pandoc 的 width 属性，epub / pdf 都能正确显示（原始 HTML 在 pdf 里会被丢掉）
+    if [ -f "$COVER" ]; then
+        echo '![Nginx 模块开发手册](images/book_cover.png){ width=65% }'
+        echo
+    fi
     echo '# Nginx 模块开发手册（电子书版）'
     echo
     echo '> 由 `scripts/gen-docs.sh` 自动生成，可用 pandoc 转 epub/pdf：'

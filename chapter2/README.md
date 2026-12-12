@@ -170,8 +170,6 @@ nginx: [emerg] hello_times must be greater than 0 in /.../nginx.conf:NN
 | 指令报了 “directive is not allowed here” | 用了 `NGX_HTTP_LOC_CONF` 却写在 `http {}` 里；按需加 `NGX_HTTP_MAIN_CONF`/`NGX_HTTP_SRV_CONF` |
 | merge 里访问 `prev` 崩溃 | 父级配置的 create 钩子没写，或者偏移写错 |
 <!-- 本章代码 begin:chapter2 -->
-<!-- 本章代码 begin:chapter2 -->
-<!-- 本章代码 begin:chapter2 -->
 
 ## 完整代码（ngx_http_hello_conf_module.c）
 

@@ -1,3 +1,5 @@
+![Nginx 模块开发手册](images/book_cover.png){ width=65% }
+
 # Nginx 模块开发手册（电子书版）
 
 > 由 `scripts/gen-docs.sh` 自动生成，可用 pandoc 转 epub/pdf：

@@ -217,8 +217,6 @@ grep hello_subrequest $HOME/nginx-inst/logs/error.log
 | 处理器被调用两次导致重复发子请求 | 忘了用 ctx 判断；第二次进入时 `ctx != NULL` |
 | `nested in-memory subrequest` 报错 | 在 in-memory 子请求里又发起子请求，nginx 不支持 |
 <!-- 本章代码 begin:chapter7 -->
-<!-- 本章代码 begin:chapter7 -->
-<!-- 本章代码 begin:chapter7 -->
 
 ## 完整代码（ngx_http_hello_subrequest_module.c）
 

@@ -263,8 +263,6 @@ $HOME/nginx-inst/sbin/nginx -s stop -p $HOME/nginx-inst/
 | 改了 `.c` 但行为没变 | 忘记 `make` + `cp .so` + `nginx -s reload`；注意 `reload` 不会重新 dlopen 已经加载的 `.so`，需重启 |
 | `bind() to 0.0.0.0:8080 failed` | 端口被占用，换一个（本项目统一用 `18080`） |
 <!-- 本章代码 begin:chapter1 -->
-<!-- 本章代码 begin:chapter1 -->
-<!-- 本章代码 begin:chapter1 -->
 
 ## 完整代码（ngx_http_hello_world_module.c）
 

@@ -176,8 +176,6 @@ tail -1 $HOME/nginx-inst/logs/access.log
 | 值该变却没变 | 值依赖上下文时忘了 `no_cacheable = 1`，或注册时漏了 `NGX_HTTP_VAR_NOCACHEABLE` |
 | 注册时机太晚 | 变量必须在 **preconfiguration** 注册；postconfiguration 里注册会失败 |
 <!-- 本章代码 begin:chapter4 -->
-<!-- 本章代码 begin:chapter4 -->
-<!-- 本章代码 begin:chapter4 -->
 
 ## 完整代码（ngx_http_hello_variable_module.c）
 

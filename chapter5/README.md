@@ -139,8 +139,6 @@ X-Hello: world
 | 顺序不符合预期 | 过滤器顺序与注册顺序相反；用 `ngx_module_order` 显式排序 |
 | 想看完整响应头 | `curl -sI`，或 `curl -sv` 查看原始头 |
 <!-- 本章代码 begin:chapter5 -->
-<!-- 本章代码 begin:chapter5 -->
-<!-- 本章代码 begin:chapter5 -->
 
 ## 完整代码（ngx_http_hello_header_filter_module.c）
 

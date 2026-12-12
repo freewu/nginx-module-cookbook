@@ -185,8 +185,6 @@ curl -sI http://127.0.0.1:18080/sub | tr -d '\r' | grep -i -E 'transfer|content-
 | gzip 之后插入了乱码 | 在头过滤器里没排除 `content_encoding` |
 | 静态文件替换不生效 | 文件走的是文件缓冲区（`ngx_buf_in_memory` 为假），本示例直接透传 |
 <!-- 本章代码 begin:chapter6 -->
-<!-- 本章代码 begin:chapter6 -->
-<!-- 本章代码 begin:chapter6 -->
 
 ## 完整代码（ngx_http_hello_body_filter_module.c）
 

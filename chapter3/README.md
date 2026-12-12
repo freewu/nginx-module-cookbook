@@ -147,8 +147,6 @@ grep hello_phase $HOME/nginx-inst/logs/error.log
 | 返回 `NGX_OK` 却没继续 | `NGX_OK` 只表示“本阶段通过”；想“跳过本模块”应返回 `NGX_DECLINED` |
 | 想访问请求体 | PREACCESS 阶段请求体通常还没读，需要 `ngx_http_read_client_request_body` |
 <!-- 本章代码 begin:chapter3 -->
-<!-- 本章代码 begin:chapter3 -->
-<!-- 本章代码 begin:chapter3 -->
 
 ## 完整代码（ngx_http_hello_phase_module.c）
 

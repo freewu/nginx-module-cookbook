@@ -72,6 +72,10 @@ for d in sorted(root.iterdir()):
             endpos = len(text)
         text = text[:start].rstrip() + '\n'
 
+    # 清理历史遗留的重复 begin 标记（旧版脚本非幂等所致），保证只剩一个
+    text = re.sub(rf'(?:^[ \t]*{re.escape(begin)}[ \t]*\n)+', '', text,
+                  flags=re.M)
+
     text = text.rstrip() + section
     readme.write_text(text, encoding='utf-8')
     print(f'  {d.name}/README.md <-- {", ".join(names)}')
